@@ -6,6 +6,14 @@ Run with `mvn compile exec:java`. Demo login: layla.reed@example.com / demo123.
 
 Passwords use salted PBKDF2 hashes.
 
+## Database setup
+
+1. Run `schema.sql`, then `sample-data.sql`.
+2. If your database was created before the `Role` and `OrderStatus` columns existed, run `upgrade-schema.sql` once instead of recreating it.
+3. Demo admin: layla.reed@example.com / demo123. Every other sample customer (also `demo123`) is a regular customer.
+
+`queries.sql` lists the queries the app uses, ready to run in MySQL Workbench.
+
 The application reads database connection settings from BOOKSTORE_DB_URL,
 BOOKSTORE_DB_USER, and BOOKSTORE_DB_PASSWORD. For example:
 
