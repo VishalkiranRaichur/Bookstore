@@ -33,25 +33,32 @@ CREATE TABLE IF NOT EXISTS Books (
 ) ENGINE = InnoDB;
 
 -- Email is unique because it is the login identifier used by Database.java.
+-- Role is CUSTOMER for shoppers and ADMIN for staff who can use the Admin tab.
 CREATE TABLE IF NOT EXISTS Customers (
     CustomerID INT UNSIGNED NOT NULL AUTO_INCREMENT,
     CustomerName VARCHAR(150) NOT NULL,
     Email VARCHAR(254) NOT NULL,
     Password VARCHAR(97) NOT NULL,
+    Role VARCHAR(20) NOT NULL DEFAULT 'CUSTOMER',
     PRIMARY KEY (CustomerID),
-    UNIQUE KEY uq_customers_email (Email)
+    UNIQUE KEY uq_customers_email (Email),
+    CONSTRAINT chk_customers_role CHECK (Role IN ('CUSTOMER', 'ADMIN'))
 ) ENGINE = InnoDB;
 
 -- Each order belongs to exactly one customer; TotalAmount is retained as the
 -- order header amount while queries.sql also demonstrates recalculation.
+-- OrderStatus is updated by admins from the Admin tab.
 CREATE TABLE IF NOT EXISTS Orders (
     OrderID INT UNSIGNED NOT NULL AUTO_INCREMENT,
     CustomerID INT UNSIGNED NOT NULL,
     OrderDate DATE NOT NULL,
     TotalAmount DECIMAL(10, 2) NOT NULL,
+    OrderStatus VARCHAR(20) NOT NULL DEFAULT 'Pending',
     PRIMARY KEY (OrderID),
     KEY idx_orders_customer_date (CustomerID, OrderDate),
     CONSTRAINT chk_orders_total_nonnegative CHECK (TotalAmount >= 0),
+    CONSTRAINT chk_orders_status CHECK (OrderStatus IN
+        ('Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled')),
     CONSTRAINT fk_orders_customer
         FOREIGN KEY (CustomerID) REFERENCES Customers (CustomerID)
         ON UPDATE CASCADE

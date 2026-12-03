@@ -103,4 +103,12 @@ INSERT INTO Reviews (ReviewID, CustomerID, BookID, Rating, ReviewText) VALUES
     (14, 14, 14, 4, 'A fun and unusual adventure.'),
     (15, 15, 15, 5, 'The narrator had a memorable voice.');
 
+-- Layla is the demo admin; every other customer keeps the default CUSTOMER role.
+UPDATE Customers SET Role = 'ADMIN' WHERE Email = 'layla.reed@example.com';
+
+-- Give the older sample orders realistic statuses (new orders start as Pending).
+UPDATE Orders SET OrderStatus = 'Delivered' WHERE OrderID BETWEEN 1 AND 8;
+UPDATE Orders SET OrderStatus = 'Shipped' WHERE OrderID BETWEEN 9 AND 12;
+UPDATE Orders SET OrderStatus = 'Processing' WHERE OrderID IN (13, 14);
+
 COMMIT;
